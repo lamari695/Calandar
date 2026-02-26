@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendar</title>
+    <link rel="stylesheet" href="cal.css">
+   <script>
+    let current_month = 0
+    let current_year= 0
+    let current_day = 0
+  let colored_button = null
+
+    
+ function getCurrentDate() {
+  const CurrentDate = new Date();
+  const day = CurrentDate.getDate();
+  const date = CurrentDate.getDay();
+  const weekday = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+ 
+  const month_cur = monthNames[CurrentDate.getMonth()];
+
+  const month = CurrentDate.getMonth() + 1;
+const year = CurrentDate.getFullYear();
+current_month = month
+current_year = year
+current_day = day
+ document.getElementById('star').value = `${year}-${month.toString().padStart(2, '0')}`;
+const firstday = new Date(current_year, current_month , 1).getDay();
+      let lastday = new Date(current_year, current_month+1, 0).getDate();
+      if(firstday===0){
+         let start_bacward = 7
+         let start = 7
+         
+        let star = lastday
+         
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+    }
+    else if(firstday===1){
+      let start = 1
+      let start_bacward = 1
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        
+        start = start + 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+    }
+    else if(firstday===2){
+      let start = 2
+      let start_bacward = 2
+      for( let i = 1; i <= lastday; i++){
+          if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+            document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+            document.getElementById(`but_${start}`).style.color = 'white'
+            colored_button = `but_${start}`
+          }
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+     
+    }
+    else if(firstday===3){
+      
+        let start_bacward = 3
+         let start = 3
+      for( let i = 1; i <= lastday; i++){
+          if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+              document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+              document.getElementById(`but_${start}`).style.color = 'white'
+              colored_button = `but_${start}`
+            }
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+       
+    }
+    else if(firstday===4){
+    
+        let start_bacward = 4
+          let start = 4
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+        
+    }
+    else if(firstday===5){
+     let  start = 5
+     let backward_start = 5
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = backward_start -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = backward_start + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+
+      
+    }
+     else if(firstday===6){
+
+      
+        let start_bacward = 6
+         let start = 6
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+        
+    }
+   document.getElementById("current_date_button").innerHTML = `${weekday[date]} ${day} ${monthNames[CurrentDate.getMonth()]}`;
+  document.getElementById('star').value = `${year}-${month.toString().padStart(2, '0')}`;
+}
+  
+    function nextMonth() {
+    current_month += 1;
+    if (current_month > 12) {
+      current_month = 1;
+      current_year += 1;
+   
+
+    }
+       if(colored_button !== null){
+         document.getElementById(`${colored_button}`).style.backgroundColor = 'white';
+         document.getElementById(`${colored_button}`).style.color = 'black';
+       }
+        colored_button = null;
+    
+    const firstday = new Date(current_year, current_month , 1).getDay();
+      let lastday = new Date(current_year, current_month+1, 0).getDate();
+      if(firstday===0){
+         let start_bacward = 7
+         let start = 7
+         
+        let star = lastday
+         
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+    }
+    else if(firstday===1){
+      let start = 1
+      let start_bacward = 1
+      let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        
+        start = start + 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+    }
+    else if(firstday===2){
+      let start = 2
+      let start_bacward = 2
+      let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+     
+    }
+    else if(firstday===3){
+
+      
+        let start_bacward = 3
+         let start = 3
+         let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+       
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+       
+    }
+    else if(firstday===4){
+    
+        let start_bacward = 4
+          let start = 4
+          let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+        
+    }
+    else if(firstday===5){
+     let  start = 5
+     let backward_start = 5
+     let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+       
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = backward_start -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = backward_start + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+
+      
+    }
+     else if(firstday===6){
+      
+        let start_bacward = 6
+         let start = 6
+         let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+      
+  }
+     document.getElementById('star').value = `${current_year}-${current_month.toString().padStart(2, '0')}`;
+  }
+    
+  
+  function prevMonth() {
+    current_month -= 1;
+    if (current_month < 1) {
+      current_month = 12;
+      current_year -= 1;
+
+    }
+ if(colored_button !== null){
+         document.getElementById(`${colored_button}`).style.backgroundColor = 'white';
+         document.getElementById(`${colored_button}`).style.color = 'black';
+       }
+        colored_button = null;
+
+    const firstday = new Date(current_year, current_month , 1).getDay();
+      let lastday = new Date(current_year, current_month+1, 0).getDate();
+      if(firstday===0){
+         let start_bacward = 7
+         let start = 7
+         
+         
+        let star = lastday
+         
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+       
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+    }
+    else if(firstday===1){
+      let start = 1
+      let start_bacward = 1
+      let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+       
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        
+        start = start + 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+    }
+    else if(firstday===2){
+      let start = 2
+      let start_bacward = 2
+      let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+       
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+     
+    }
+    else if(firstday===3){
+
+      
+        let start_bacward = 3
+         let start = 3
+          let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+       
+    }
+    else if(firstday===4){
+    
+        let start_bacward = 4
+          let start = 4
+            let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+        
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+        
+    }
+    else if(firstday===5){
+     let  start = 5
+     let backward_start = 5
+      let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+        
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = backward_start -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = backward_start + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+
+      
+    }
+     else if(firstday===6){
+      
+        let start_bacward = 6
+         let start = 6
+          let star = lastday
+      for( let i = 1; i <= lastday; i++){
+        if(i===current_day && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+          document.getElementById(`but_${start}`).style.backgroundColor = 'darkblue'
+           document.getElementById(`but_${start}`).style.color = 'white'
+          colored_button = `but_${start}`
+        }
+       
+        
+        document.getElementById(`but_${start}`).innerHTML = i
+        start = start + 1
+      }
+      for(let j = start_bacward -1; j >= 1; j--){
+        
+        document.getElementById(`but_${j}`).innerHTML = star
+        star = star - 1
+      }
+      let next_month_count = 1
+      for(let k = start_bacward + lastday; k <= 42; k++){
+        
+        document.getElementById(`but_${k}`).innerHTML = next_month_count
+        next_month_count +=1
+      }
+    }
+
+    document.getElementById('star').value = `${current_year}-${current_month.toString().padStart(2, '0')}`;
+  }
+
+
+function Onclick (id){
+
+
+document.getElementById(`${id}`).style.color = 'blue'
+document.getElementById(`${id}`).style.border = 'blue'
+document.getElementById("main_calandar").style.border = 'solid black'
+document.getElementById("Monday").style.color = 'black'
+document.getElementById("Tuesday").style.color = 'black'
+document.getElementById("Wednesday").style.color = 'black'
+document.getElementById("Thursday").style.color = 'black'
+document.getElementById("Friday").style.color = 'black'
+document.getElementById("Saturday").style.color = 'black'
+document.getElementById("Sunday").style.color = 'black'
+if(colored_button !== null){
+  document.getElementById(`${colored_button}`).style.backgroundColor = 'darkblue'
+  document.getElementById(`${colored_button}`).style.border = 'solid black'
+  document.getElementById(`${colored_button}`).style.color = 'white'
+  
+  
+}
+}
+function onHover(id){
+document.getElementById(`${id}`).style.border = 'grey'
+document.getElementById(`${id}`).style.backgroundColor = 'lightgrey'
+if(colored_button !== null && current_month === new Date().getMonth()+1 && current_year === new Date().getFullYear()){
+  document.getElementById(`${colored_button}`).style.backgroundColor = 'darkblue'
+  document.getElementById(`${colored_button}`).style.border = 'none'
+  document.getElementById(`${colored_button}`).style.color = 'white'
+  
+}
+}
+function offHover(id){
+document.getElementById(`${id}`).style.border ='none'
+document.getElementById(`${id}`).style.backgroundColor = 'white'
+document.getElementById(`${id}`).style.color = 'black'
+if(colored_button !== null){
+  document.getElementById(`${colored_button}`).style.backgroundColor = 'darkblue'
+  document.getElementById(`${colored_button}`).style.border = 'none'
+  document.getElementById(`${colored_button}`).style.color = 'white'
+  
+}
+}
+ 
+document.addEventListener('DOMContentLoaded', () => {
+  getCurrentDate();});
+  document.addEventListener('DOMContentLoaded', () => {
+  CurrentDate();});
+document.addEventListener('click', function(e) { Onclick(e.target.id); }, false)
+document.addEventListener('mouseenter', function(e) { onHover(e.target.id); }, false)
+document.addEventListener('mouseleave', function(e) { offHover(e.target.id); }, false)
+document.addEventListener('click' , function(e) { currentDate(e.target.id); }, false)
+document.addEventListener('click' , function(e) { currentDate(e.target.id); }, false)
+document.addEventListener('load' , function(e) { currentDate(e.target.id); }, false)
+
+
+   </script> 
+</head>
+<body>
+  
+<h1>Calendar</h1>
+<p>This is the calendar page. where you can 
+see all the days of the year while also
+ viewing events and appointments that you have booked or have booked it .</p>
+<p>Use the navigation buttons to switch between months and click on specific dates to view or add events.</p>
+<p>Stay organized and keep track of your schedule with our easy-to-use calendar feature!</p > 
+<p id="sam"></p>
+<br>
+<br>
+<table id="main_calandar">
+  <tr><td id="gh"><button id="current_date_button">current_date</button></td></tr>
+
+<tr>
+    <th><input id="star" value= "" onload= getCurrentDate() type="month"></th>
+    <th><button onclick=nextMonth() onmouseleave=offHover(this.id)  onmouseenter=onHover(this.id)  onclick= Onclick(this.id) id="next_month">&gt;</button></th>
+    <th><button  onclick=prevMonth() onmouseleave=offHover(this.id)  onmouseenter=onHover(this.id)  onclick= Onclick(this.id) id="prev_month">&lt;</button></th>
+</tr>
+
+<br>
+<br>
+<tr>
+
+  <th ><p id="Monday">Monday</p></th>
+
+  <th ><p id="Tuesday">Tuesday</p></th>
+  <th ><p id="Wednesday">Wednesday</p></th>
+  <th ><p id="Thursday">Thursday</p></th>
+  <th ><p id="Friday">Friday</p></th>
+  <th ><p id="Saturday">Saturday</p></th>
+  <th ><p id="Sunday">Sunday</p></th>
+</tr>
+<tr>
+  <td><button id="but_1" class="calandar_button" onmouseleave=offHover(this.id)  onmouseenter=onHover(this.id)  onclick= Onclick(this.id)>1</button></td>
+  <td><button  id="but_2"   class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>2</button></td>
+  <td><button id="but_3"  class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>3</button></td>
+  <td><button id="but_4"  class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>4</button></td>
+  <td><button id="but_5"  class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>5</button></td>
+  <td><button id="but_6" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>6</button></td>
+  <td><button id="but_7" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>7</button></td>
+</tr>
+<tr>
+  <td><button id="but_8" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>8</button></td>
+  <td><button id="but_9" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>9</button></td>
+  <td><button id="but_10" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>10</button></td>
+  <td><button id="but_11" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>11</button></td>
+  <td><button id="but_12" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>12</button></td>
+  <td><button id="but_13" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>13</button></td>
+  <td><button id="but_14" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>14</button></td>
+</tr>
+<tr>
+  <td><button id="but_15" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>15</button></td>
+  <td><button id="but_16" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>16</button></td>
+  <td><button id="but_17" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>17</button></td>
+  <td><button id="but_18" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>18</button></td>
+  <td><button id="but_19" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>19</button></td>
+  <td><button id="but_20" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>20</button></td>
+  <td><button id="but_21" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>21</button></td>
+</tr>
+<tr>
+  <td><button id="but_22" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>22</button></td>
+  <td><button id="but_23" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>23</button></td>
+  <td><button id="but_24" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>24</button></td>
+  <td><button id="but_25" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>25</button></td>
+  <td><button id="but_26" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>26</button></td>
+  <td><button id="but_27" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>27</button></td>
+  <td><button id="but_28" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>28</button></td>
+</tr>
+<tr>
+  <td><button id="but_29" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>29</button></td>
+  <td><button id="but_30" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>30</button></td>
+  <td><button id="but_31" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>31</button></td>
+  <td><button id="but_32" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>32</button></td>
+  <td><button id="but_33" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>33</button></td>
+  <td><button id="but_34" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>34</button></td>
+  <td><button id="but_35" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>35</button></td>
+</tr>
+<tr>
+<td><button id="but_36" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>36</button></td>
+<td><button id="but_37" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>37</button></td>
+<td><button id="but_38" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>38</button></td>
+<td><button id="but_39" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>39</button></td>
+<td><button id="but_40" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>40</button></td>
+<td><button id="but_41" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>41</button></td>
+<td><button id="but_42" class="calandar_button" onmouseleave=offHover(this.id) onmouseenter=onHover(this.id) onclick=Onclick(this.id)>42</button></td>
+
+</tr>
+
+</table>
+
+</body>
